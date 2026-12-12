@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rosa Vega | Illustrator</title>
+  <meta name="description" content="Rosa Vega is a freelance illustrator making bright, friendly artwork for small brands, books and cafés.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Lora:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #1f1d2b; --accent: #ff6b4a; --bg: #fffdf8; --muted: #6f6b7d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { width: min(1100px, 92%); margin: 0 auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+    nav a { color: var(--ink); text-decoration: none; font-weight: 700; margin-left: 22px; }
+    .name { font-family: Lora, Georgia, serif; font-size: 1.4rem; margin: 0; }
+    .intro { padding: 50px 0 40px; max-width: 760px; }
+    .intro h1 { font-family: Lora, Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.15; margin: 0 0 18px; }
+    .intro h1 em { color: var(--accent); }
+    .intro p { font-size: 1.15rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 60px; }
+    .work { border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: transform 0.25s; }
+    .work:hover { transform: translateY(-6px); }
+    .work svg { width: 100%; height: auto; display: block; }
+    .work div { padding: 14px 18px; }
+    .work h2 { font-size: 1.05rem; margin: 0; }
+    .work p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .contact { background: var(--ink); color: #fff; text-align: center; padding: 60px 0; }
+    .contact h2 { font-family: Lora, Georgia, serif; font-size: 2rem; margin: 0 0 10px; }
+    .contact a { display: inline-block; margin-top: 18px; background: var(--accent); color: #fff; padding: 14px 30px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } nav a { margin-left: 12px; } }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Main"><p class="name">Rosa Vega</p><div><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+    <section class="intro">
+      <h1>I draw <em>bright, friendly</em> pictures for small brands.</h1>
+      <p>Freelance illustrator in Brightwater. Logos, menus, book covers and café walls. Currently booking for spring.</p>
+    </section>
+  </header>
+  <main class="wrap grid" id="work">
+    <article class="work"><svg viewBox="0 0 300 220" role="img" aria-label="Orange sun over blue hills"><rect width="300" height="220" fill="#ffe3c2"/><circle cx="150" cy="110" r="50" fill="#ff6b4a"/><path d="M0 170 Q80 120 150 160 T300 150 V220 H0Z" fill="#3a86ff"/></svg><div><h2>Sunny Days Festival</h2><p>Poster series</p></div></article>
+    <article class="work"><svg viewBox="0 0 300 220" role="img" aria-label="Green coffee cup with steam"><rect width="300" height="220" fill="#e3f0d8"/><rect x="105" y="90" width="90" height="80" rx="16" fill="#5e6b3a"/><path d="M195 110 h20 a18 18 0 0 1 0 36 h-20" stroke="#5e6b3a" stroke-width="10" fill="none"/><path d="M130 75 q10 -20 0 -40 M160 75 q10 -20 0 -40" stroke="#5e6b3a" stroke-width="6" fill="none" stroke-linecap="round"/></svg><div><h2>Olive &amp; Thyme</h2><p>Café menu and wall art</p></div></article>
+    <article class="work"><svg viewBox="0 0 300 220" role="img" aria-label="Crescent moon on a purple night sky"><rect width="300" height="220" fill="#2e2a4f"/><circle cx="150" cy="110" r="56" fill="#f7f1e6"/><circle cx="174" cy="94" r="52" fill="#2e2a4f"/><circle cx="60" cy="50" r="3" fill="#fff"/><circle cx="240" cy="170" r="3" fill="#fff"/></svg><div><h2>Luna Yoga</h2><p>Logo and website art</p></div></article>
+    <article class="work"><svg viewBox="0 0 300 220" role="img" aria-label="Pink and yellow abstract flowers"><rect width="300" height="220" fill="#fff0f5"/><g fill="#ff99c8"><circle cx="100" cy="100" r="30"/><circle cx="200" cy="130" r="40"/></g><g fill="#ffd23f"><circle cx="100" cy="100" r="10"/><circle cx="200" cy="130" r="14"/></g></svg><div><h2>Bloom Books</h2><p>Children's book cover</p></div></article>
+    <article class="work"><svg viewBox="0 0 300 220" role="img" aria-label="Teal waves under a small boat"><rect width="300" height="220" fill="#d7f3f0"/><path d="M110 120 h80 l-12 26 h-56z" fill="#ff6b4a"/><path d="M150 120 v-50 l30 40z" fill="#fff"/><path d="M0 160 q25 -14 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V220 H0Z" fill="#4ecdc4"/></svg><div><h2>Harbour Swim Club</h2><p>Badge and T-shirts</p></div></article>
+    <article class="work"><svg viewBox="0 0 300 220" role="img" aria-label="Yellow lemons on a blue table"><rect width="300" height="220" fill="#dfe9ff"/><ellipse cx="120" cy="120" rx="44" ry="32" fill="#ffd23f"/><ellipse cx="190" cy="130" rx="38" ry="28" fill="#ffc300"/><path d="M0 170 H300 V220 H0Z" fill="#3a86ff"/></svg><div><h2>Lemon Grove</h2><p>Packaging</p></div></article>
+  </main>
+  <footer class="contact" id="contact">
+    <h2>Have a project in mind?</h2>
+    <p>Tell me about it. I reply to every email within two days.</p>
+    <a href="mailto:hello@rosavega.example">hello@rosavega.example</a>
+  </footer>
+</body>
+</html>

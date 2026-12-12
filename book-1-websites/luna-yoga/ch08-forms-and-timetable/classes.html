@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class timetable | Luna Yoga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2e2a4f"/><circle cx="17" cy="20" r="11" fill="#f7f1e6"/><circle cx="22" cy="16" r="10" fill="#2e2a4f"/></svg>Luna Yoga</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="classes.html" aria-current="page">Classes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="btn" href="contact.html">Book a free class</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Timetable</p>
+        <h1>Classes this week</h1>
+        <p class="lead">Every class lasts 60 minutes, unless it says otherwise. Mats, blocks and blankets are free to use.</p>
+      </div>
+    </section>
+    <section class="section pt-10">
+      <div class="container">
+        <div class="filters" role="group" aria-label="Filter classes by level">
+          <button class="filter is-active" data-filter="all">All classes</button>
+          <button class="filter" data-filter="Beginners">Beginners</button>
+          <button class="filter" data-filter="All levels">All levels</button>
+          <button class="filter" data-filter="Intermediate">Intermediate</button>
+          <button class="filter" data-filter="Advanced">Advanced</button>
+        </div>
+        <div class="timetable" id="timetable">
+        <article class="session" data-day="Mon" data-level="All levels">
+          <time>07:00<span class="day">Monday</span></time>
+          <div><h3>Sunrise Flow</h3><p>with Maya</p></div>
+          <span class="level">All levels</span>
+        </article>
+        <article class="session" data-day="Mon" data-level="Beginners">
+          <time>18:30<span class="day">Monday</span></time>
+          <div><h3>Gentle Flow</h3><p>with Daniel</p></div>
+          <span class="level">Beginners</span>
+        </article>
+        <article class="session" data-day="Tue" data-level="All levels">
+          <time>12:15<span class="day">Tuesday</span></time>
+          <div><h3>Lunch Break Stretch</h3><p>with Sofia</p></div>
+          <span class="level">All levels</span>
+        </article>
+        <article class="session" data-day="Tue" data-level="Intermediate">
+          <time>19:00<span class="day">Tuesday</span></time>
+          <div><h3>Vinyasa</h3><p>with Maya</p></div>
+          <span class="level">Intermediate</span>
+        </article>
+        <article class="session" data-day="Wed" data-level="All levels">
+          <time>07:00<span class="day">Wednesday</span></time>
+          <div><h3>Sunrise Flow</h3><p>with Maya</p></div>
+          <span class="level">All levels</span>
+        </article>
+        <article class="session" data-day="Wed" data-level="All levels">
+          <time>20:00<span class="day">Wednesday</span></time>
+          <div><h3>Yin & Moon</h3><p>with Sofia</p></div>
+          <span class="level">All levels</span>
+        </article>
+        <article class="session" data-day="Thu" data-level="Beginners">
+          <time>18:30<span class="day">Thursday</span></time>
+          <div><h3>Gentle Flow</h3><p>with Daniel</p></div>
+          <span class="level">Beginners</span>
+        </article>
+        <article class="session" data-day="Thu" data-level="Advanced">
+          <time>19:45<span class="day">Thursday</span></time>
+          <div><h3>Strong Vinyasa</h3><p>with Daniel</p></div>
+          <span class="level">Advanced</span>
+        </article>
+        <article class="session" data-day="Fri" data-level="All levels">
+          <time>12:15<span class="day">Friday</span></time>
+          <div><h3>Lunch Break Stretch</h3><p>with Sofia</p></div>
+          <span class="level">All levels</span>
+        </article>
+        <article class="session" data-day="Sat" data-level="All levels">
+          <time>09:30<span class="day">Saturday</span></time>
+          <div><h3>Weekend Flow</h3><p>with Maya</p></div>
+          <span class="level">All levels</span>
+        </article>
+        <article class="session" data-day="Sat" data-level="Beginners">
+          <time>11:00<span class="day">Saturday</span></time>
+          <div><h3>Yoga for Beginners</h3><p>with Daniel</p></div>
+          <span class="level">Beginners</span>
+        </article>
+        <article class="session" data-day="Sun" data-level="All levels">
+          <time>18:00<span class="day">Sunday</span></time>
+          <div><h3>Yin & Moon</h3><p>with Sofia</p></div>
+          <span class="level">All levels</span>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo logo--light" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2e2a4f"/><circle cx="17" cy="20" r="11" fill="#f7f1e6"/><circle cx="22" cy="16" r="10" fill="#2e2a4f"/></svg>Luna Yoga</a>
+        <p>Small yoga classes for real people, in the heart of Brightwater.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <ul><li>12 Harbour Lane</li><li>Brightwater</li><li>Mon–Sun, 7:00–21:00</li></ul>
+      </div>
+      <div>
+        <h3>Say hello</h3>
+        <ul><li><a href="mailto:hello@lunayoga.example">hello@lunayoga.example</a></li>
+        <li><a href="tel:+15550142233">(555) 014-2233</a></li>
+        <li><a href="contact.html">Contact form</a></li></ul>
+      </div>
+    </div>
+    <p class="container copyright">© 2027 Luna Yoga. A demo website from the book <em>Start Building Websites</em>.</p>
+  </footer>
+</body>
+</html>

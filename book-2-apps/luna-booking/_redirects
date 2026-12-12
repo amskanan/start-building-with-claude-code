@@ -1,0 +1,3 @@
+# Keep test pages and database files off the live site
+/tests/*     /index.html  404!
+/supabase/*  /index.html  404!

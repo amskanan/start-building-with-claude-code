@@ -1,0 +1,93 @@
+/* Luna Yoga app: styles on top of base.css (the website's styles) */
+body { padding-bottom: 80px; }
+.app-main { padding: 34px 0 40px; min-height: 60vh; }
+.app-main:focus { outline: none; }
+.logo img { width: 34px; height: 34px; }
+.app-menu { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.app-menu a { color: var(--night); text-decoration: none; font-weight: 500; }
+.app-menu a.is-active { color: var(--clay-dark); font-weight: 700; }
+.link-button { background: none; border: 0; font: inherit; color: var(--muted); cursor: pointer; padding: 0; }
+.link-button:hover { color: var(--clay-dark); }
+.demo-banner { margin: 0; text-align: center; font-size: 0.85rem; background: var(--sage-soft); color: var(--night-soft); padding: 6px; }
+.page-title { margin-bottom: 4px; }
+.page-sub { color: var(--muted); margin: 0 0 24px; }
+
+/* Log in / sign up */
+.auth { max-width: 440px; margin: 10px auto; }
+.auth .hero-art { margin-bottom: 26px; border-radius: 24px; }
+.auth .hero-art img { max-height: 210px; width: 100%; object-fit: cover; }
+.tabs { display: flex; background: var(--sage-soft); border-radius: 999px; padding: 4px; margin-bottom: 22px; }
+.tabs button { flex: 1; border: 0; background: none; padding: 10px; border-radius: 999px; font: inherit; font-weight: 700; color: var(--night-soft); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: #fff; color: var(--night); box-shadow: 0 2px 8px rgba(46,42,79,0.1); }
+.form .btn { width: 100%; }
+.small-link { display: block; text-align: center; margin-top: 16px; font-size: 0.95rem; }
+.error { color: #b3261e; font-weight: 500; margin: 0; }
+
+/* Week strip */
+.days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 22px; scrollbar-width: none; }
+.day-btn { flex: 0 0 auto; min-width: 64px; border: 2px solid transparent; background: #fff; border-radius: 16px; padding: 8px 10px; text-align: center; cursor: pointer; font: inherit; color: var(--night); box-shadow: var(--shadow); }
+.day-btn small { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.day-btn strong { font-size: 1.25rem; }
+.day-btn.is-active { background: var(--night); color: #fff; }
+.day-btn.is-active small { color: #d9d5e8; }
+
+/* Class cards */
+.class-list { display: grid; gap: 14px; }
+.class-card { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; align-items: center; }
+.class-card time { white-space: nowrap; font-weight: 700; font-size: 1.15rem; color: var(--night); }
+.class-card time small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.class-card h3 { margin: 0 0 2px; font-size: 1.12rem; }
+.class-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.spots { margin-top: 8px; display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--muted); }
+.bar { width: 110px; height: 6px; border-radius: 4px; background: var(--sage-soft); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--sage); }
+.bar.low span { background: var(--clay); }
+.class-card .btn { padding: 10px 20px; font-size: 0.95rem; }
+.btn--booked { background: var(--sage-soft); color: var(--night); border-color: var(--sage-soft); }
+.btn--booked:hover { background: #fff; color: #b3261e; border-color: #e7c3c0; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.empty { text-align: center; color: var(--muted); padding: 40px 10px; background: #fff; border-radius: 18px; }
+
+/* My bookings */
+.booking-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.btn--small { padding: 8px 16px; font-size: 0.9rem; }
+
+/* Studio (admin) */
+.studio-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; align-items: start; }
+.attendees { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 0.95rem; }
+.attendees li::before { content: "\2022"; color: var(--sage); margin-right: 8px; }
+.admin-class { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); }
+.admin-class header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.admin-class h3 { margin: 0; font-size: 1.1rem; }
+.count { font-weight: 700; color: var(--night); white-space: nowrap; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* Install banner */
+.install { display: flex; align-items: center; gap: 14px; background: var(--night); color: #fff; border-radius: 18px; padding: 14px 18px; margin-bottom: 22px; }
+.install p { margin: 0; flex: 1; font-size: 0.95rem; }
+.install .btn { padding: 8px 18px; }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px); background: var(--night); color: #fff; padding: 12px 20px; border-radius: 999px; opacity: 0; transition: 0.25s; pointer-events: none; z-index: 50; max-width: 90%; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Bottom tab bar on phones */
+.tab-bar { display: none; }
+@media (max-width: 860px) {
+  .app-menu { display: none !important; }
+  .tab-bar:not([hidden]) { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e6dfd2; padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); z-index: 20; }
+  .tab-bar a { flex: 1; text-align: center; text-decoration: none; color: var(--muted); font-size: 0.78rem; font-weight: 700; padding: 6px 0; }
+  .tab-bar a span { display: block; font-size: 1.3rem; line-height: 1.2; }
+  .tab-bar a.is-active { color: var(--clay-dark); }
+  .tab-bar a[hidden] { display: none; }
+  .class-card { grid-template-columns: 84px 1fr; }
+  .class-card > .btn, .class-card > .booking-actions { grid-column: 1 / -1; width: 100%; align-items: stretch; }
+  .booking-actions { flex-direction: row; }
+  .booking-actions .btn { flex: 1; text-align: center; }
+  .studio-grid, .form-row { grid-template-columns: 1fr; }
+  .app-main { padding-top: 22px; }
+}
+.page-sub.tight { margin: 2px 0 0; }
+.mt-0 { margin-top: 0; }
+#install-hide { color: #d9d5e8; font-size: 1.1rem; }
+.account-links { text-align: center; font-size: 0.9rem; color: var(--muted); margin-top: 28px; }

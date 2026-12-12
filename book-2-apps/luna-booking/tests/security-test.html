@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Luna security test</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 16px}li{margin:6px 0}.pass{color:#1a7f37}.fail{color:#b3261e;font-weight:700}input{padding:6px;margin:4px}</style></head>
+<body>
+<h1>Luna security test</h1>
+<p>Runs locally only. Never publish this page. Uses <strong>only</strong> the publishable key and a normal test member's login, like a curious member would.</p>
+<p><input id="email" placeholder="test member email"> <input id="pw" type="password" placeholder="password"> <button id="go">Run the tests</button></p>
+<ol id="out"></ol>
+<script type="module">
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "../config.js";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const out = document.getElementById("out");
+const report = (name, blocked, detail = "") => {
+  const li = document.createElement("li");
+  li.className = blocked ? "pass" : "fail";
+  li.textContent = `${blocked ? "PASS" : "FAIL"}: ${name} ${detail}`;
+  out.append(li);
+};
+document.getElementById("go").onclick = async () => {
+  out.innerHTML = "";
+  const anon = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
+  const c = await anon.from("classes").select("id");
+  report("logged-out visitors can't read classes", !c.error && c.data.length === 0 || !!c.error);
+
+  const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
+  const { data: login, error } = await sb.auth.signInWithPassword({ email: email.value, password: pw.value });
+  if (error) return report("log in as the test member", false, error.message);
+  const me = login.user.id;
+
+  const b = await sb.from("bookings").select("user_id");
+  report("member sees only own bookings", !b.error && b.data.every((r) => r.user_id === me));
+  const p = await sb.from("profiles").select("id");
+  report("member sees only own profile", !p.error && p.data.every((r) => r.id === me));
+  const role = await sb.from("profiles").update({ role: "admin" }).eq("id", me).select();
+  report("member can't make themselves admin", !!role.error || !role.data?.length);
+  const add = await sb.from("classes").insert({ title: "Hack", teacher: "X", starts_at: new Date().toISOString() });
+  report("member can't add a class", !!add.error);
+  const classes = (await sb.from("classes").select("id, starts_at").order("starts_at")).data || [];
+  if (classes[0]) {
+    const del = await sb.from("classes").delete().eq("id", classes[0].id).select();
+    report("member can't delete a class", !!del.error || !del.data?.length);
+  }
+  const past = classes.find((x) => new Date(x.starts_at) < new Date());
+  if (past) report("can't book a class that has started", !!(await sb.rpc("book_class", { p_class_id: past.id })).error);
+  const future = classes.find((x) => new Date(x.starts_at) > new Date());
+  if (future) {
+    const other = "00000000-0000-0000-0000-000000000001";
+    const ins = await sb.from("bookings").insert({ class_id: future.id, user_id: other });
+    report("can't insert a booking for someone else", !!ins.error);
+  }
+  const cancelOthers = await sb.from("bookings").delete().neq("user_id", me).select();
+  report("can't cancel other members' bookings", !!cancelOthers.error || !cancelOthers.data?.length);
+  await sb.auth.signOut();
+};
+</script>
+</body></html>

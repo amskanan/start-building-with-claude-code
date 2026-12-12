@@ -1,0 +1,23 @@
+# Netlify settings for BookFlow
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Pretty address for each studio's booking page: /s/luna-yoga
+[[redirects]]
+  from = "/s/:slug"
+  to = "/book.html"
+  status = 200
+
+# Keep database files and tests off the live site
+[[redirects]]
+  from = "/supabase/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tests/*"
+  to = "/index.html"
+  status = 404
+  force = true

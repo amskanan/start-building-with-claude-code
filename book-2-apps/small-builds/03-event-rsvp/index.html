@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSVP | Luna Yoga 8th Birthday Party</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root { --night: #2e2a4f; --clay: #d4805a; --cream: #f7f1e6; --muted: #6b6779; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--cream); color: #2b2838; }
+    header { background: linear-gradient(160deg, #2e2a4f, #5b5486 70%, #d9a98c); color: #fff; text-align: center; padding: 46px 20px 70px; }
+    header h1 { font-family: Lora, Georgia, serif; font-size: 2.1rem; margin: 6px 0; }
+    header p { margin: 0; opacity: 0.9; }
+    main { max-width: 480px; margin: -44px auto 40px; padding: 0 16px; }
+    .card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(46,42,79,0.12); }
+    label { display: block; font-weight: 700; margin-bottom: 14px; color: var(--night); }
+    input, select { width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #ddd3c3; font: inherit; }
+    .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .choice label { margin: 0; border: 2px solid #ddd3c3; border-radius: 12px; padding: 12px; text-align: center; cursor: pointer; font-weight: 500; }
+    .choice input { display: none; }
+    .choice label:has(input:checked) { border-color: var(--clay); background: #fbeee7; font-weight: 700; }
+    button { width: 100%; background: var(--clay); color: #fff; border: 0; border-radius: 999px; padding: 14px; font: inherit; font-weight: 700; cursor: pointer; }
+    .count { text-align: center; color: var(--muted); margin: 16px 0 0; }
+    .thanks { text-align: center; }
+    .thanks h2 { font-family: Lora, Georgia, serif; color: var(--night); }
+  </style>
+</head>
+<body>
+  <header>
+    <p>You're invited</p>
+    <h1>Luna Yoga turns 8!</h1>
+    <p>Saturday 6 March · 18:00 · 12 Harbour Lane</p>
+  </header>
+  <main>
+    <form class="card" id="rsvp">
+      <label>Your name<input name="name" required maxlength="60" autocomplete="name"></label>
+      <div class="choice" role="radiogroup" aria-label="Are you coming?">
+        <label><input type="radio" name="coming" value="yes" checked>Yes, I'll be there</label>
+        <label><input type="radio" name="coming" value="no">Sorry, I can't</label>
+      </div>
+      <label>Bringing guests?<select name="guests"><option value="0">Just me</option><option value="1">+1</option><option value="2">+2</option></select></label>
+      <button>Send my reply</button>
+      <p class="count" id="count"></p>
+    </form>
+  </main>
+  <script type="module">
+    // Guests can ADD a reply but cannot read anyone else's: see schema.sql.
+    // The organiser reads the replies in Supabase > Table Editor.
+    const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YOUR-KEY";
+    const DEMO = SUPABASE_URL.includes("YOUR-PROJECT");
+    let send, countYes;
+    if (DEMO) {
+      send = async (r) => localStorage.setItem("rsvp-demo", JSON.stringify(r));
+      countYes = async () => 23;
+    } else {
+      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+      const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      send = async (r) => { const { error } = await sb.from("rsvps").insert(r); if (error) throw error; };
+      countYes = async () => (await sb.rpc("rsvp_count")).data ?? 0;
+    }
+    const n = await countYes();
+    document.getElementById("count").textContent = `${n} people are coming so far.`;
+    document.getElementById("rsvp").onsubmit = async (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(e.target));
+      try {
+        await send({ name: f.name.trim(), coming: f.coming === "yes", guests: +f.guests });
+        e.target.outerHTML = `<div class="card thanks"><h2>Thank you!</h2><p>${f.coming === "yes" ? "See you at the party." : "We'll miss you."}</p></div>`;
+      } catch {
+        alert("Sorry, that didn't send. Please try again.");
+      }
+    };
+  </script>
+</body>
+</html>

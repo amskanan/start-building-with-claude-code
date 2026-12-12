@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Olive &amp; Thyme café</title>
+  <meta name="description" content="Breakfast, lunch and drinks at Olive & Thyme, the little café next to Luna Yoga.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Lora:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root { --olive: #5e6b3a; --cream: #fbf6ea; --ink: #2f2a22; --muted: #7a7062; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--cream); color: var(--ink); }
+    header { background: var(--olive); color: #fff; text-align: center; padding: 50px 20px 36px; }
+    header h1 { font-family: Lora, Georgia, serif; font-size: 2.6rem; margin: 0; }
+    header p { margin: 6px 0 0; opacity: 0.85; font-style: italic; }
+    .tabs { position: sticky; top: 0; background: var(--cream); display: flex; gap: 8px; justify-content: center; padding: 14px; border-bottom: 1px solid #e7dcc5; flex-wrap: wrap; }
+    .tabs button { font: inherit; font-weight: 700; border: 2px solid var(--olive); color: var(--olive); background: transparent; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+    .tabs button.on { background: var(--olive); color: #fff; }
+    main { width: min(720px, 92%); margin: 0 auto; padding: 30px 0 60px; }
+    h2 { font-family: Lora, Georgia, serif; color: var(--olive); border-bottom: 2px dotted #cbbd9c; padding-bottom: 8px; }
+    .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 12px 0; }
+    .item h3 { margin: 0; font-size: 1.08rem; }
+    .item .price { font-weight: 700; }
+    .item p { margin: 0; color: var(--muted); grid-column: 1 / -1; font-size: 0.95rem; }
+    .badge { font-size: 0.72rem; background: #e5ead5; color: var(--olive); padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+    .note { text-align: center; color: var(--muted); font-size: 0.9rem; }
+    section[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Olive &amp; Thyme</h1>
+    <p>Little café · Harbour Lane · Open 8:00–17:00</p>
+  </header>
+  <nav class="tabs" aria-label="Menu sections">
+    <button class="on" data-show="all">All</button>
+    <button data-show="breakfast">Breakfast</button>
+    <button data-show="lunch">Lunch</button>
+    <button data-show="drinks">Drinks</button>
+  </nav>
+  <main>
+    <section data-section="breakfast">
+      <h2>Breakfast</h2>
+      <div class="item"><h3>Overnight oats <span class="badge">Vegan</span></h3><span class="price">$7.50</span><p>Oats, almond milk, berries, toasted seeds.</p></div>
+      <div class="item"><h3>Avocado toast</h3><span class="price">$9.00</span><p>Sourdough, smashed avocado, lemon, chilli, poached egg.</p></div>
+      <div class="item"><h3>Greek yogurt bowl <span class="badge">Vegetarian</span></h3><span class="price">$8.00</span><p>Honey, walnuts, fresh figs.</p></div>
+    </section>
+    <section data-section="lunch">
+      <h2>Lunch</h2>
+      <div class="item"><h3>After-yoga bowl <span class="badge">Vegan</span></h3><span class="price">$12.50</span><p>Quinoa, roast vegetables, hummus, greens, tahini dressing.</p></div>
+      <div class="item"><h3>Soup of the day</h3><span class="price">$8.50</span><p>Ask us what's cooking. Served with warm bread.</p></div>
+      <div class="item"><h3>Halloumi wrap <span class="badge">Vegetarian</span></h3><span class="price">$11.00</span><p>Grilled halloumi, roast peppers, rocket, mint yogurt.</p></div>
+    </section>
+    <section data-section="drinks">
+      <h2>Drinks</h2>
+      <div class="item"><h3>Fresh mint tea</h3><span class="price">$3.50</span><p>A big pot to share.</p></div>
+      <div class="item"><h3>Oat milk latte</h3><span class="price">$4.20</span><p>Or any milk you like.</p></div>
+      <div class="item"><h3>Green smoothie <span class="badge">Vegan</span></h3><span class="price">$6.00</span><p>Spinach, banana, apple, ginger.</p></div>
+    </section>
+    <p class="note">Show your Luna Yoga card for 10% off. Please tell us about any allergies.</p>
+  </main>
+  <script>
+    // Show one part of the menu at a time
+    const buttons = document.querySelectorAll(".tabs button");
+    const sections = document.querySelectorAll("[data-section]");
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      buttons.forEach((x) => x.classList.toggle("on", x === b));
+      sections.forEach((s) => { s.hidden = b.dataset.show !== "all" && s.dataset.section !== b.dataset.show; });
+    }));
+  </script>
+</body>
+</html>

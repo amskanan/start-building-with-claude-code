@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you.html
+
+Sitemap: https://luna-yoga-brightwater.netlify.app/sitemap.xml

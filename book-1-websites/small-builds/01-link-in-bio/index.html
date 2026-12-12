@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maya Torres | Yoga teacher</title>
+  <meta name="description" content="All of Maya Torres's links in one place: classes, retreat, free videos and newsletter.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root { --night: #2e2a4f; --clay: #d4805a; --moon: #f7f1e6; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: "DM Sans", Arial, sans-serif;
+      background: linear-gradient(160deg, #2e2a4f 0%, #5b5486 55%, #d9a98c 100%);
+      display: flex; justify-content: center; padding: 48px 18px;
+    }
+    .card { width: 100%; max-width: 420px; text-align: center; color: #fff; }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 16px;
+      background: var(--clay); display: grid; place-items: center;
+      font-family: Lora, Georgia, serif; font-size: 48px; border: 4px solid rgba(255,255,255,0.6);
+    }
+    h1 { font-family: Lora, Georgia, serif; margin: 0 0 6px; font-size: 1.8rem; }
+    p { margin: 0 0 28px; opacity: 0.85; }
+    .links { display: grid; gap: 14px; }
+    .links a {
+      display: block; padding: 16px 20px; border-radius: 16px; text-decoration: none;
+      background: rgba(255,255,255,0.95); color: var(--night); font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .links a:hover { transform: scale(1.03); background: #fff; }
+    .links a.highlight { background: var(--clay); color: #fff; }
+    .links small { display: block; font-weight: 400; opacity: 0.75; margin-top: 2px; }
+    footer { margin-top: 36px; font-size: 0.85rem; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar" aria-hidden="true">M</div>
+    <h1>Maya Torres</h1>
+    <p>Yoga teacher · Founder of Luna Yoga · Early riser</p>
+    <nav class="links" aria-label="Maya's links">
+      <a class="highlight" href="#">Book your free first class<small>Luna Yoga, Brightwater</small></a>
+      <a href="#">Summer Retreat 2027<small>3 days by the sea · 8 places left</small></a>
+      <a href="#">Free 10-minute morning flow<small>Video on YouTube</small></a>
+      <a href="#">My weekly newsletter<small>One calm email every Sunday</small></a>
+      <a href="#">Instagram<small>@maya.flows</small></a>
+    </nav>
+    <footer>Made with Claude Code</footer>
+  </main>
+</body>
+</html>

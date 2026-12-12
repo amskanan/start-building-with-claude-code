@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Luna Yoga | Book your classes</title>
+  <meta name="description" content="Book and manage your Luna Yoga classes.">
+  <meta name="theme-color" content="#2e2a4f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="#classes"><img src="icons/icon.svg" alt="" width="34" height="34">Luna Yoga</a>
+      <ul class="app-menu" id="app-menu" hidden>
+        <li><a href="#classes" data-view="classes">Classes</a></li>
+        <li><a href="#my" data-view="my">My bookings</a></li>
+        <li class="admin-only" hidden><a href="#studio" data-view="studio">Studio</a></li>
+        <li><button class="link-button" id="logout">Log out</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <p class="demo-banner" id="demo-banner" hidden>Demo mode: sample data, saved in this browser only.</p>
+
+  <main class="container app-main" id="main" tabindex="-1">
+    <p class="loading">Loading…</p>
+  </main>
+
+  <nav class="tab-bar" id="tab-bar" aria-label="App" hidden>
+    <a href="#classes" data-view="classes"><span aria-hidden="true">&#9776;</span>Classes</a>
+    <a href="#my" data-view="my"><span aria-hidden="true">&#10003;</span>My bookings</a>
+    <a href="#studio" data-view="studio" class="admin-only" hidden><span aria-hidden="true">&#9881;</span>Studio</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

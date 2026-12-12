@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Habits</title>
+  <meta name="theme-color" content="#1f6f5c">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --green: #1f6f5c; --mint: #dff3ec; --ink: #1d2b28; --muted: #6c7b77; --bg: #f6faf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    main { max-width: 520px; margin: 0 auto; padding: 28px 18px 60px; }
+    h1 { margin: 0; font-size: 1.9rem; }
+    .sub { color: var(--muted); margin: 4px 0 22px; }
+    .habit { background: #fff; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 6px 20px rgba(31,111,92,0.08); }
+    .top { display: flex; align-items: center; gap: 12px; }
+    .top h2 { font-size: 1.05rem; margin: 0; flex: 1; }
+    .streak { font-weight: 700; color: var(--green); font-size: 0.9rem; white-space: nowrap; }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+    .week button { aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--mint); background: #fff; font: inherit; font-size: 0.75rem; color: var(--muted); cursor: pointer; }
+    .week button.done { background: var(--green); border-color: var(--green); color: #fff; }
+    .week button.today { border-color: var(--green); }
+    .remove { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+    form { display: flex; gap: 8px; margin-top: 18px; }
+    input { flex: 1; padding: 13px 14px; border-radius: 12px; border: 2px solid var(--mint); font: inherit; }
+    form button { background: var(--green); color: #fff; border: 0; border-radius: 12px; padding: 0 18px; font: inherit; font-weight: 700; cursor: pointer; }
+    .note { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tiny Habits</h1>
+    <p class="sub" id="today"></p>
+    <div id="habits"></div>
+    <form id="add">
+      <label for="new-habit" hidden>New habit</label>
+      <input id="new-habit" placeholder="Add a habit, like Drink water" maxlength="40" required>
+      <button>Add</button>
+    </form>
+    <p class="note">Your habits are saved on this device only. No account needed.</p>
+  </main>
+  <script>
+    // Habits live in the browser's own storage (localStorage): private, no account, but only on this device.
+    const KEY = "tiny-habits";
+    const ago = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+    const load = () => JSON.parse(localStorage.getItem(KEY) || "null") ?? [ // examples for your first visit
+      { name: "10 minutes of yoga", days: [ago(1), ago(2), ago(3), ago(5), ago(6)] },
+      { name: "Drink 2 litres of water", days: [ago(0), ago(1), ago(2), ago(3), ago(4), ago(5)] },
+      { name: "Read before bed", days: [ago(2), ago(4)] }];
+    let habits = load();
+    const save = () => localStorage.setItem(KEY, JSON.stringify(habits));
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const lastDays = () => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
+
+    function streak(h) {
+      let n = 0;
+      const d = new Date();
+      if (!h.days.includes(iso(d))) d.setDate(d.getDate() - 1); // today not done yet keeps yesterday's streak
+      while (h.days.includes(iso(d))) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+
+    function render() {
+      document.getElementById("today").textContent = new Date().toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+      const days = lastDays();
+      document.getElementById("habits").innerHTML = habits.map((h, i) => `
+        <section class="habit">
+          <div class="top"><h2></h2><span class="streak">${streak(h) ? streak(h) + "-day streak" : "Start today"}</span>
+            <button class="remove" data-remove="${i}" aria-label="Remove habit">&times;</button></div>
+          <div class="week">${days.map((d) => `<button class="${h.days.includes(iso(d)) ? "done" : ""} ${iso(d) === iso(new Date()) ? "today" : ""}"
+            data-h="${i}" data-d="${iso(d)}" aria-pressed="${h.days.includes(iso(d))}"
+            aria-label="${d.toLocaleDateString([], { weekday: "long" })}">${d.toLocaleDateString([], { weekday: "narrow" })}</button>`).join("")}</div>
+        </section>`).join("");
+      document.querySelectorAll(".habit h2").forEach((el, i) => (el.textContent = habits[i].name)); // safe text, no HTML
+    }
+
+    document.getElementById("habits").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.remove) habits.splice(+b.dataset.remove, 1);
+      else {
+        const h = habits[+b.dataset.h];
+        h.days = h.days.includes(b.dataset.d) ? h.days.filter((x) => x !== b.dataset.d) : [...h.days, b.dataset.d];
+      }
+      save(); render();
+    };
+    document.getElementById("add").onsubmit = (e) => {
+      e.preventDefault();
+      const input = document.getElementById("new-habit");
+      habits.push({ name: input.value.trim(), days: [] });
+      input.value = ""; save(); render();
+    };
+    render();
+  </script>
+</body>
+</html>

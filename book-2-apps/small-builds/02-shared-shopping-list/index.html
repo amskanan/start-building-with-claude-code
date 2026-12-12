@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Shopping List</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue: #3a5bd9; --sky: #e8edff; --ink: #1e2340; --muted: #6d7290; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: #f5f7ff; color: var(--ink); }
+    main { max-width: 520px; margin: 0 auto; padding: 28px 18px 60px; }
+    h1 { margin: 0; font-size: 1.9rem; }
+    .live { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); margin: 6px 0 20px; }
+    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2bb673; }
+    form { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    #item { flex: 1 1 100%; }
+    #who { flex: 1; min-width: 0; }
+    input { flex: 1; padding: 13px 14px; border-radius: 12px; border: 2px solid var(--sky); font: inherit; }
+    form button { background: var(--blue); color: #fff; border: 0; border-radius: 12px; padding: 0 18px; font: inherit; font-weight: 700; cursor: pointer; }
+    ul { list-style: none; padding: 0; margin: 0; background: #fff; border-radius: 18px; box-shadow: 0 6px 20px rgba(58,91,217,0.08); }
+    li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--sky); }
+    li:last-child { border-bottom: 0; }
+    li label { flex: 1; display: flex; gap: 12px; align-items: center; cursor: pointer; }
+    li input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--blue); flex: 0 0 auto; }
+    li.done span { text-decoration: line-through; color: var(--muted); }
+    li small { color: var(--muted); font-size: 0.8rem; }
+    .clear { margin-top: 14px; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; }
+    .note { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Our Shopping List</h1>
+    <p class="live" id="status">Live: changes appear on every phone</p>
+    <form id="add">
+      <label for="item" hidden>Item</label>
+      <input id="item" placeholder="Add an item" maxlength="60" required>
+      <input id="who" placeholder="Your name" maxlength="20" aria-label="Your name">
+      <button>Add</button>
+    </form>
+    <ul id="list"></ul>
+    <button class="clear" id="clear">Remove ticked items</button>
+    <p class="note" id="note"></p>
+  </main>
+  <script type="module">
+    // One list, shared by everyone who has the link. Changes appear instantly for everyone (Supabase Realtime).
+    // Setup: run schema.sql in Supabase, then put your project URL and publishable key below.
+    const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YOUR-KEY";
+    const DEMO = SUPABASE_URL.includes("YOUR-PROJECT");
+
+    const list = document.getElementById("list");
+    const who = document.getElementById("who");
+    who.value = localStorage.getItem("shopper") || "";
+    let items = [];
+
+    let store;
+    if (DEMO) {
+      document.getElementById("note").textContent = "Demo mode: saved in this browser only. Connect Supabase to share it.";
+      document.getElementById("status").textContent = "Demo: not shared yet";
+      const K = "shopping-demo";
+      const get = () => JSON.parse(localStorage.getItem(K) || "null") ?? [
+        { id: 1, name: "Oat milk", added_by: "Sam", done: false }, { id: 2, name: "Bananas", added_by: "Alex", done: true },
+        { id: 3, name: "Sourdough bread", added_by: "Sam", done: false }, { id: 4, name: "Lemons", added_by: "Alex", done: false }];
+      const put = (v) => localStorage.setItem(K, JSON.stringify(v));
+      store = {
+        all: async () => get(),
+        add: async (name, by) => put([...get(), { id: Date.now(), name, added_by: by, done: false }]),
+        toggle: async (id, done) => put(get().map((i) => (i.id === id ? { ...i, done } : i))),
+        clear: async () => put(get().filter((i) => !i.done)),
+        listen: () => {},
+      };
+    } else {
+      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+      const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      const t = () => sb.from("shopping_items");
+      store = {
+        all: async () => (await t().select("*").order("created_at")).data ?? [],
+        add: async (name, by) => t().insert({ name, added_by: by }),
+        toggle: async (id, done) => t().update({ done }).eq("id", id),
+        clear: async () => t().delete().eq("done", true),
+        listen: (refresh) => sb.channel("list").on("postgres_changes", { event: "*", schema: "public", table: "shopping_items" }, refresh).subscribe(),
+      };
+    }
+
+    async function refresh() {
+      items = await store.all();
+      list.innerHTML = "";
+      for (const i of items) {
+        const li = document.createElement("li");
+        li.className = i.done ? "done" : "";
+        li.innerHTML = `<label><input type="checkbox" ${i.done ? "checked" : ""}><span></span></label><small></small>`;
+        li.querySelector("span").textContent = i.name;            // textContent: safe against code in item names
+        li.querySelector("small").textContent = i.added_by || "";
+        li.querySelector("input").onchange = async (e) => { await store.toggle(i.id, e.target.checked); refresh(); };
+        list.append(li);
+      }
+    }
+
+    document.getElementById("add").onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("item");
+      localStorage.setItem("shopper", who.value.trim());
+      await store.add(input.value.trim(), who.value.trim());
+      input.value = "";
+      refresh();
+    };
+    document.getElementById("clear").onclick = async () => { await store.clear(); refresh(); };
+    store.listen(refresh);
+    refresh();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* The Luna Journal — blog styles */
+:root { --night: #2e2a4f; --clay: #d4805a; --moon: #f7f1e6; --muted: #6b6779; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--moon); color: #2b2838; line-height: 1.75; font-size: 18px; }
+.wrap { width: min(720px, 92%); margin: 0 auto; }
+header { padding: 40px 0 20px; border-bottom: 1px solid #e3dccd; margin-bottom: 30px; }
+header a { text-decoration: none; color: var(--night); }
+.site-name { font-family: Lora, Georgia, serif; font-size: 1.8rem; font-weight: 700; margin: 0; }
+.tagline { color: var(--muted); margin: 0; }
+h1, h2 { font-family: Lora, Georgia, serif; color: var(--night); line-height: 1.25; }
+.post-card { background: #fff; border-radius: 18px; padding: 26px 30px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(46,42,79,0.07); }
+.post-card h2 { margin: 6px 0 8px; font-size: 1.5rem; }
+.post-card h2 a { color: var(--night); text-decoration: none; }
+.post-card h2 a:hover { color: var(--clay); }
+.meta { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.post-card p { margin: 0 0 10px; color: var(--muted); }
+.more { color: var(--clay); font-weight: 700; text-decoration: none; }
+article.post h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 6px 0 20px; }
+article.post blockquote { border-left: 4px solid var(--clay); margin: 24px 0; padding: 4px 20px; font-family: Lora, Georgia, serif; font-style: italic; color: var(--night); }
+footer { padding: 40px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }

@@ -1,0 +1,10 @@
+{
+  "name": "bookflow",
+  "private": true,
+  "type": "module",
+  "description": "BookFlow: booking software for small studios. Book 3 of Start Building with Claude Code.",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "stripe": "^20.0.0"
+  }
+}

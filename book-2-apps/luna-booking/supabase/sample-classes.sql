@@ -1,10 +1,14 @@
 -- Optional: fill next week's timetable with Luna Yoga's classes.
 -- Paste into Supabase > SQL Editor and click Run.
+-- Times are in the studio's time zone: change 'Europe/London' below to yours
+-- (for example 'Europe/Madrid' or 'America/New_York').
+with studio as (select 'Europe/London'::text as tz)
 insert into public.classes (title, teacher, level, starts_at, capacity)
 select t.title, t.teacher, t.level,
-       date_trunc('week', now()) + interval '7 days' + (t.day_offset || ' days')::interval + t.at::time,
+       (date_trunc('week', now() at time zone studio.tz) + interval '7 days'
+         + (t.day_offset || ' days')::interval + t.at::time) at time zone studio.tz,
        12
-from (values
+from studio, (values
   (0, '07:00', 'Sunrise Flow', 'Maya', 'All levels'),
   (0, '18:30', 'Gentle Flow', 'Daniel', 'Beginners'),
   (1, '12:15', 'Lunch Break Stretch', 'Sofia', 'All levels'),

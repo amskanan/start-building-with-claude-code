@@ -44,6 +44,11 @@ r = await hook(req(payload, { "stripe-signature": sig })); j = await r.json();
 check(r.status === 200 && j.plan === "pro" && j.status === "active", "signed webhook sets plan pro / active");
 const patch = calls.find((c) => c.url.includes("/rest/v1/studios") && c.method === "PATCH");
 check(patch && patch.url.includes(STUDIO) && patch.body.includes('"status":"active"'), "studio row updated in Supabase");
+// Newer Stripe API versions: an invoice event keeps its subscription under parent.subscription_details
+const invPayload = JSON.stringify({ id: "evt_2", object: "event", type: "invoice.paid", data: { object: { id: "in_1", object: "invoice", parent: { type: "subscription_details", subscription_details: { subscription: "sub_123" } } } } });
+calls.length = 0;
+r = await hook(req(invPayload, { "stripe-signature": Stripe.webhooks.generateTestHeaderString({ payload: invPayload, secret: "whsec_test" }) })); j = await r.json();
+check(r.status === 200 && j.plan === "pro" && calls.some((c) => c.url.includes("/subscriptions/sub_123")), "invoice event in the newer format still finds the subscription");
 const portal = (await import(base + "billing-portal.mjs")).default;
 r = await portal(req({ studioId: STUDIO })); check(r.status === 400, "portal needs a Stripe customer first");
 const welcome = (await import(base + "welcome-email.mjs")).default;

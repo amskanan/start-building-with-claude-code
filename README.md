@@ -49,7 +49,7 @@ To see an **app** (Books 2 and 3), you need a small local web server: ask Claude
 | `book-3-saas/bookflow/supabase/schema.sql` | Multi-studio database setup |
 | `book-3-saas/bookflow/supabase/tests` | 43 automatic checks of the walls between studios |
 | `book-3-saas/bookflow/netlify/functions` | Stripe checkout, billing portal, webhook and welcome email |
-| `book-3-saas/bookflow/tests` | 11 automatic checks of the server functions (no real keys needed) |
+| `book-3-saas/bookflow/tests` | 12 automatic checks of the server functions (no real keys needed) |
 
 BookFlow needs these environment variables in Netlify (never in files): `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_STARTER`, `STRIPE_PRICE_PRO`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`.
 

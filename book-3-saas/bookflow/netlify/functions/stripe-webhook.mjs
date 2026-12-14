@@ -29,7 +29,9 @@ export default async (req) => {
 
   // 2. Find the subscription this event is about
   const obj = event.data.object;
-  const subscriptionId = obj.object === "subscription" ? obj.id : obj.subscription;
+  // (Newer Stripe API versions keep an invoice's subscription under parent.subscription_details.)
+  const subscriptionId = obj.object === "subscription" ? obj.id
+    : obj.subscription || obj.parent?.subscription_details?.subscription;
   if (!subscriptionId) return json(200, { ok: true });
 
   // 3. Ask Stripe for the subscription's CURRENT state. Events can arrive in any order,
